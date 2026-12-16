@@ -1,0 +1,10 @@
+Sort  (cost=1.27..1.28 rows=4 width=47) (actual time=0.013..0.014 rows=4.00 loops=1)
+  Sort Key: starts_at, title
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1
+  ->  Seq Scan on tournament  (cost=0.00..1.23 rows=4 width=47) (actual time=0.006..0.008 rows=4.00 loops=1)
+        Filter: ((starts_at >= '2023-03-01 00:00:00+00'::timestamp with time zone) AND (starts_at < '2023-04-01 00:00:00+00'::timestamp with time zone))
+        Rows Removed by Filter: 11
+        Buffers: shared hit=1
+Planning Time: 0.040 ms
+Execution Time: 0.023 ms

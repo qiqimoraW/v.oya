@@ -1,0 +1,30 @@
+Sort  (cost=19.12..19.13 rows=1 width=4) (actual time=0.074..0.074 rows=10.00 loops=1)
+  Sort Key: c.day_utc
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=6
+  CTE calendar
+    ->  Recursive Union  (cost=0.00..4.08 rows=31 width=16) (actual time=0.003..0.007 rows=23.00 loops=1)
+          Storage: Memory  Maximum Storage: 33kB
+          Buffers: shared hit=1
+          ->  Seq Scan on tournament  (cost=0.00..1.20 rows=1 width=16) (actual time=0.002..0.003 rows=1.00 loops=1)
+                Filter: (title = 'DPC EEU 2023 Tour 1: Division I'::text)
+                Rows Removed by Filter: 14
+                Buffers: shared hit=1
+          ->  WorkTable Scan on calendar  (cost=0.00..0.26 rows=3 width=16) (actual time=0.000..0.000 rows=0.96 loops=23)
+                Filter: ((day_utc + 1) < stop_date)
+                Rows Removed by Filter: 0
+  ->  Hash Right Join  (cost=1.08..15.03 rows=1 width=4) (actual time=0.070..0.073 rows=10.00 loops=1)
+        Hash Cond: ((s.tournament_id = c.tournament_id) AND (((lower(s.slot) AT TIME ZONE 'UTC'::text))::date = c.day_utc))
+        Filter: (s.series_id IS NULL)
+        Rows Removed by Filter: 28
+        Buffers: shared hit=6
+        ->  Seq Scan on series s  (cost=0.00..9.20 rows=420 width=38) (actual time=0.001..0.012 rows=420.00 loops=1)
+              Buffers: shared hit=5
+        ->  Hash  (cost=0.62..0.62 rows=31 width=12) (actual time=0.011..0.011 rows=23.00 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 10kB
+              Buffers: shared hit=1
+              ->  CTE Scan on calendar c  (cost=0.00..0.62 rows=31 width=12) (actual time=0.003..0.010 rows=23.00 loops=1)
+                    Storage: Memory  Maximum Storage: 17kB
+                    Buffers: shared hit=1
+Planning Time: 0.045 ms
+Execution Time: 0.082 ms

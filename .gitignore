@@ -1,0 +1,7 @@
+.DS_Store
+.env
+*.dump
+*.tmp
+*.log
+local/
+recheck/

@@ -1,0 +1,26 @@
+Sort  (cost=5.94..5.95 rows=2 width=41) (actual time=0.042..0.043 rows=3.00 loops=1)
+  Sort Key: t.starts_at, t.title
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=9
+  ->  Nested Loop  (cost=3.01..5.93 rows=2 width=41) (actual time=0.024..0.039 rows=3.00 loops=1)
+        Buffers: shared hit=9
+        ->  Hash Join  (cost=2.88..5.41 rows=2 width=10) (actual time=0.022..0.035 rows=3.00 loops=1)
+              Hash Cond: (r.team_id = p.team_id)
+              Buffers: shared hit=3
+              ->  Seq Scan on registration r  (cost=0.00..2.20 rows=120 width=18) (actual time=0.005..0.010 rows=120.00 loops=1)
+                    Buffers: shared hit=1
+              ->  Hash  (cost=2.86..2.86 rows=1 width=8) (actual time=0.010..0.010 rows=1.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=2
+                    ->  Seq Scan on team p  (cost=0.00..2.86 rows=1 width=8) (actual time=0.005..0.009 rows=1.00 loops=1)
+                          Filter: (tag = 'TS'::text)
+                          Rows Removed by Filter: 68
+                          Buffers: shared hit=2
+        ->  Index Scan using pk_tournament on tournament t  (cost=0.14..0.25 rows=1 width=47) (actual time=0.001..0.001 rows=1.00 loops=3)
+              Index Cond: (tournament_id = r.tournament_id)
+              Index Searches: 3
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.135 ms
+Execution Time: 0.056 ms
