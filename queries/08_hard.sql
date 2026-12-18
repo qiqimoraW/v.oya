@@ -1,5 +1,7 @@
 -- Как распределились места по числу побед в EEU Tour 1?
 -- Учитываем участников без побед. При равенстве даём общее место.
+-- До добавления индексов используются pk_team и ex_series_air, после — pk_team и ix_series_b.
+-- EXPLAIN (ANALYZE, BUFFERS)
 WITH scores AS (
     SELECT p.name, count(s.series_id) AS wins
     FROM registration r

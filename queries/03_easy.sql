@@ -1,5 +1,7 @@
--- В каких регионах есть команды без известной даты основания?
-SELECT DISTINCT region
-FROM team
-WHERE founded_date IS NULL
-ORDER BY region;
+-- Сколько игроков из каждой страны внесено в базу по составам трёх туров EEU?
+-- В плане последовательное чтение player.
+-- EXPLAIN (ANALYZE, BUFFERS)
+SELECT country, count(*) AS players
+FROM player
+GROUP BY country
+ORDER BY players DESC, country;

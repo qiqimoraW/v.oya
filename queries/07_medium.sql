@@ -1,12 +1,10 @@
--- Сколько команд выступало хотя бы в двух турнирах одного организатора?
--- Показываем организаторов, у которых есть такие команды.
-SELECT x.organizer, count(*) AS returning_teams
-FROM (
-    SELECT t.organizer, r.team_id
-    FROM tournament t
-    JOIN registration r ON r.tournament_id = t.tournament_id
-    GROUP BY t.organizer, r.team_id
-    HAVING count(*) >= 2
-) AS x
-GROUP BY x.organizer
-ORDER BY returning_teams DESC, x.organizer;
+-- За какие команды и на какой позиции выступал RAMZES666 в каждом туре?
+-- В плане pk_team и pk_tournament. Для поиска игрока добавлен ix_roster_player.
+-- EXPLAIN (ANALYZE, BUFFERS)
+SELECT t.title, a.name, r.position_no
+FROM player p
+JOIN roster r ON r.player_id = p.player_id
+JOIN team a ON a.team_id = r.team_id
+JOIN tournament t ON t.tournament_id = r.tournament_id
+WHERE p.nickname = 'RAMZES666'
+ORDER BY t.starts_at, t.title;

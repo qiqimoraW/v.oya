@@ -1,8 +1,0 @@
-Limit  (cost=0.14..1.03 rows=5 width=15) (actual time=0.006..0.007 rows=5.00 loops=1)
-  Buffers: shared hit=2
-  ->  Index Only Scan using ix_team_founded on team  (cost=0.14..8.88 rows=49 width=15) (actual time=0.006..0.006 rows=5.00 loops=1)
-        Heap Fetches: 0
-        Index Searches: 1
-        Buffers: shared hit=2
-Planning Time: 0.034 ms
-Execution Time: 0.011 ms

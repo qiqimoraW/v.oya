@@ -1,19 +1,20 @@
--- В какие дни EEU Tour 1 не начинались матчи группового этапа?
--- В этой базе границы турнира приходятся на полночь UTC, конец исключён.
-WITH RECURSIVE calendar AS (
-    SELECT tournament_id,
-           (starts_at AT TIME ZONE 'UTC')::date AS day_utc,
-           (ends_at AT TIME ZONE 'UTC')::date AS stop_date
-    FROM tournament
-    WHERE title = 'DPC EEU 2023 Tour 1: Division I'
-    UNION ALL
-    SELECT tournament_id, day_utc + 1, stop_date
-    FROM calendar
-    WHERE day_utc + 1 < stop_date
+-- Кто сменил позицию в одной команде между вторым и третьим турами EEU?
+-- В плане последовательное чтение roster, tournament, team и player.
+-- EXPLAIN (ANALYZE, BUFFERS)
+WITH positions AS (
+    SELECT r.team_id, r.player_id, r.position_no,
+           lead(r.position_no) OVER (
+               PARTITION BY r.team_id, r.player_id
+               ORDER BY t.starts_at, t.tournament_id
+           ) AS next_position
+    FROM roster r
+    JOIN tournament t ON t.tournament_id = r.tournament_id
+    WHERE t.title IN ('DPC EEU 2023 Tour 2: Division I',
+                      'DPC EEU 2023 Tour 3: Division I')
 )
-SELECT c.day_utc
-FROM calendar c
-LEFT JOIN series s ON s.tournament_id = c.tournament_id
-    AND (lower(s.slot) AT TIME ZONE 'UTC')::date = c.day_utc
-WHERE s.series_id IS NULL
-ORDER BY c.day_utc;
+SELECT a.name, p.nickname, x.position_no, x.next_position
+FROM positions x
+JOIN team a ON a.team_id = x.team_id
+JOIN player p ON p.player_id = x.player_id
+WHERE x.position_no <> x.next_position
+ORDER BY a.name, x.position_no;

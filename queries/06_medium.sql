@@ -1,5 +1,7 @@
 -- Как завершились очные встречи Team Spirit и BetBoom Team?
 -- Порядок сторон определяется ID. Одну команду с собой свести нельзя.
+-- В плане pk_tournament. Команды и серии читаются последовательно.
+-- EXPLAIN (ANALYZE, BUFFERS)
 SELECT t.title, a.name AS team_a, s.wins_a,
        s.wins_b, b.name AS team_b
 FROM series s
